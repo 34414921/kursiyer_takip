@@ -1,0 +1,51 @@
+﻿# Local configuration and secrets
+.env
+.env.*
+!.env.example
+config/local.*
+config/database.local.*
+config/secrets.*
+
+# Database and backups
+*.sql
+*.sql.gz
+*.db
+*.sqlite
+*.sqlite3
+backups/
+backup/
+
+# User uploads and private records
+uploads/
+storage/
+private/
+*.log
+
+# PHP temporary files
+/vendor/
+/node_modules/
+*.cache
+tmp/
+temp/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Private application configuration
+config/database.php
+
+# Local data
+*.sql
+*.sql.gz
+*.db
+*.sqlite
+*.sqlite3
+
+# User data and uploads
+uploads/
+storage/
+private/

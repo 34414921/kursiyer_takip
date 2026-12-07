@@ -1,0 +1,20 @@
+
+Options -MultiViews
+
+RewriteEngine On
+RewriteBase /kursiyer_takip/
+
+DirectoryIndex index.php
+
+# .php uzantılı adresleri uzantısız adrese yönlendir
+RewriteCond %{THE_REQUEST} \s/+kursiyer_takip/([^\s?]+)\.php(?:[?\s]) [NC]
+RewriteRule ^(.+)\.php$ $1 [R=301,L,NE]
+
+# Mevcut dosya ve klasörleri değiştirme
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Uzantısız adresleri PHP dosyalarına yönlendir
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L]
